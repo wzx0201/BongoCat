@@ -17,7 +17,7 @@ use std::io;
 use bongocat_deskpal::{AccrualGate, ConsentState, DeskPalSave, SystemCapability, evaluate_gate};
 use bongocat_ui_protocol::{
     SettingsDeskPal, SettingsDeskPalAction, SettingsDeskPalConsent, SettingsDeskPalGate,
-    SettingsError, SettingsErrorCode, SettingsInputCapability,
+    SettingsError, SettingsInputCapability,
 };
 
 /// Ask the platform for the dialog that can actually grant input access.
@@ -43,8 +43,11 @@ pub(super) fn open_input_permission_settings() -> Result<(), SettingsError> {
 
 #[cfg(not(target_os = "macos"))]
 pub(super) fn open_input_permission_settings() -> Result<(), SettingsError> {
+    // Spelled in full rather than imported: the import would be dead on macOS,
+    // where this function does not exist, and `-D warnings` counts that as an
+    // error on exactly the platform that cannot see the use.
     Err(SettingsError::new(
-        SettingsErrorCode::ConfigPermissionDenied,
+        bongocat_ui_protocol::SettingsErrorCode::ConfigPermissionDenied,
     ))
 }
 
