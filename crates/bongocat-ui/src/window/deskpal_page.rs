@@ -60,7 +60,7 @@ pub(super) fn group(
     // The explanation is an untitled paragraph ahead of the setting row, and it
     // deliberately does not repeat the row's title: two headings for one setting
     // read as two settings, and the second one has no control under it.
-    let explanation = SettingItem::render(move |_, _, _| {
+    let explanation = SettingItem::render(move |_: &RenderOptions, _: &mut Window, _: &mut App| {
         div()
             .text_sm()
             .child(bongocat_i18n::text(locale, "deskpal.consent.description"))
@@ -124,9 +124,9 @@ pub(super) fn group(
         items.push(
             SettingItem::new(
                 bongocat_i18n::text(locale, "deskpal.consent.totals.title"),
-                SettingField::element(move |_, _, _| {
-                    // One line of text, no control: these are facts to read, and a
-                    // field the user could focus or edit would imply otherwise.
+                SettingField::element(move |_: &RenderOptions, _: &mut Window, _: &mut App| {
+                    // One line of text, no control: these are facts to read, and
+                    // a field the user could focus or edit would imply otherwise.
                     // The numbers are not localized copy — they are the values
                     // themselves, so they stay outside the catalog.
                     div().text_sm().child(SharedString::from(totals.clone()))
