@@ -190,6 +190,9 @@ pub(crate) mod tests {
             startup_item: SettingsStartupItemStatus::State(SettingsStartupItemState::Disabled),
             diagnostics_export: None,
             input_diagnostics: SettingsInputDiagnostics::default(),
+            // View tests that are not about Desk Pal still need the field, and
+            // the default is the honest one: nothing granted, nothing credited.
+            deskpal: SettingsDeskPal::default(),
             active_model: Some(SettingsModelKey {
                 id: "standard".to_owned(),
                 origin: SettingsModelOrigin::BuiltIn,

@@ -12,6 +12,8 @@
 //! because it has to explain which one is missing: a switch that cannot take
 //! effect is worse than no switch at all.
 
+use super::SettingsInputCapability;
+
 /// The product-level answer to "may aggregate input counts become fish food?".
 ///
 /// Spelled `snake_case` on the wire so a stored answer stays readable, and

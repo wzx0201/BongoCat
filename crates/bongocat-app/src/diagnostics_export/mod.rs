@@ -420,13 +420,14 @@ mod tests {
     use crate::{ApplicationLogEventCounts, PRODUCT_VERSION};
     use bongocat_ui_protocol::SettingsGamepadAutoSwitch;
     use bongocat_ui_protocol::{
-        SettingsBuildEnvironment, SettingsBuildInfo, SettingsCursorSettings,
-        SettingsGamepadAxisSettings, SettingsInputCapability, SettingsLanguage, SettingsLogging,
-        SettingsModelBehavior, SettingsModelCatalog, SettingsModelDiagnostic, SettingsModelEntry,
-        SettingsModelKey, SettingsModelMode, SettingsModelSettings, SettingsOverlay,
-        SettingsRandomBehavior, SettingsRuntimeCommandFailure,
-        SettingsRuntimeCommandTransportDiagnostics, SettingsRuntimeDiagnostics, SettingsShortcuts,
-        SettingsStartupItemState, SettingsStartupItemStatus, SettingsTheme,
+        SettingsBuildEnvironment, SettingsBuildInfo, SettingsCursorSettings, SettingsDeskPal,
+        SettingsDeskPalConsent, SettingsDeskPalGate, SettingsGamepadAxisSettings,
+        SettingsInputCapability, SettingsLanguage, SettingsLogging, SettingsModelBehavior,
+        SettingsModelCatalog, SettingsModelDiagnostic, SettingsModelEntry, SettingsModelKey,
+        SettingsModelMode, SettingsModelSettings, SettingsOverlay, SettingsRandomBehavior,
+        SettingsRuntimeCommandFailure, SettingsRuntimeCommandTransportDiagnostics,
+        SettingsRuntimeDiagnostics, SettingsShortcuts, SettingsStartupItemState,
+        SettingsStartupItemStatus, SettingsTheme,
     };
     use std::path::PathBuf;
     use tempfile::tempdir;
@@ -506,6 +507,16 @@ mod tests {
                 transport_recovered_after_overflow: 9,
                 input_capability: SettingsInputCapability::unobserved(),
                 ..SettingsInputDiagnostics::default()
+            },
+            // Populated so a leak of the counters would be visible here: the
+            // export document has no field for them, and this fixture would
+            // catch it if one were ever added by accident.
+            deskpal: SettingsDeskPal {
+                consent: SettingsDeskPalConsent::Granted,
+                input_capability: SettingsInputCapability::unobserved(),
+                gate: SettingsDeskPalGate::SystemCapabilityMissing,
+                fish: 4_321,
+                calm_minutes: 987,
             },
             active_model: Some(SettingsModelKey {
                 id: "private-model-name".to_owned(),

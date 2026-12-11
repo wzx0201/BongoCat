@@ -57,17 +57,14 @@ pub(super) fn group(
         .map(|deskpal| deskpal.gate.body_key())
         .unwrap_or("deskpal.consent.body.system_missing");
 
-    // The explanation row comes first and is plain text: what is counted, and
-    // what is not. It stays visible in every state because it is the page's whole
-    // justification, not a hint attached to one button.
-    let explanation = SettingItem::new(
-        bongocat_i18n::text(locale, "deskpal.consent.title"),
-        SettingField::element(move |_, _, _| {
-            div()
-                .text_sm()
-                .child(bongocat_i18n::text(locale, "deskpal.consent.description"))
-        }),
-    )
+    // The explanation is an untitled paragraph ahead of the setting row, and it
+    // deliberately does not repeat the row's title: two headings for one setting
+    // read as two settings, and the second one has no control under it.
+    let explanation = SettingItem::render(move |_, _, _| {
+        div()
+            .text_sm()
+            .child(bongocat_i18n::text(locale, "deskpal.consent.description"))
+    })
     .keywords(keywords.clone());
 
     let request_view = view.clone();

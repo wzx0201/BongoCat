@@ -54,6 +54,11 @@ pub(crate) fn snapshot(
         startup_item: SettingsStartupItemStatus::State(SettingsStartupItemState::Disabled),
         diagnostics_export: None,
         input_diagnostics: SettingsInputDiagnostics::default(),
+        // The default page credits nothing and names no gate as open, which is
+        // the right fixture for tests that are not about Desk Pal: a snapshot
+        // that silently allowed accrual would make an unrelated failure look
+        // like a consent bug.
+        deskpal: SettingsDeskPal::default(),
         active_model: Some(SettingsModelKey {
             id: "standard".to_owned(),
             origin: SettingsModelOrigin::BuiltIn,
