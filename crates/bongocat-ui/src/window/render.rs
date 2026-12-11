@@ -1696,6 +1696,24 @@ impl Render for SettingsView {
                 self.request_update.clone(),
             ));
 
+        // The Desk Pal page. Its groups are built from the gate the service
+        // computed, so the controls it offers always match the state the ledger is
+        // actually in.
+        let deskpal_keywords =
+            SettingsNavigationPage::DeskPal.search_keywords(language, std::iter::empty());
+        let deskpal_page = SettingPage::new(SettingsNavigationPage::DeskPal.title(language))
+            .icon(SettingsNavigationPage::DeskPal.icon())
+            .title_suffix(page_reporter(
+                SettingsNavigationPage::DeskPal,
+                navigation_memory.clone(),
+            ))
+            .group(deskpal_page::group(
+                view_entity.clone(),
+                snapshot.as_ref(),
+                language,
+                deskpal_keywords,
+            ));
+
         let settings = Settings::new("bongocat-settings")
             .sidebar_width(px(220.0))
             .default_selected_index(SelectIndex {
@@ -1709,6 +1727,7 @@ impl Render for SettingsView {
                 model_behavior_page,
                 overlay_page,
                 input_interaction_page,
+                deskpal_page,
                 shortcuts_page,
                 plugins_page,
                 app_system_page,

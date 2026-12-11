@@ -42,6 +42,15 @@ pub struct StorageLayout {
     pub logs: PathBuf,
     pub updates: PathBuf,
     pub locks: PathBuf,
+    /// The Desk Pal save: consent, fish food and calm minutes.
+    ///
+    /// It sits beside the configuration rather than inside it on purpose. The
+    /// configuration document describes how the product behaves, and it is
+    /// validated against a schema, backed up, and reset as one unit. This file is
+    /// a game save — it grows as the user plays and is the one thing the product
+    /// will happily let them delete — so folding it into the configuration would
+    /// tie a schema change to every counter bump.
+    pub deskpal: PathBuf,
 }
 
 impl StorageLayout {
@@ -60,6 +69,11 @@ impl StorageLayout {
             logs: root.join("logs"),
             updates: root.join("updates"),
             locks: root.join("locks"),
+            // Spelled without a dot on purpose. The i18n coverage test scans every
+            // dotted literal in the workspace for catalog-key shape, and a file
+            // name shaped like `deskpal.json` under a real catalog prefix would be
+            // reported as a missing translation key.
+            deskpal: root.join(DESKPAL_SAVE_FILE_NAME),
             root,
         }
     }

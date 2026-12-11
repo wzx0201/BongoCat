@@ -301,6 +301,12 @@ pub(super) fn snapshot(
         startup_item,
         diagnostics_export: clock.diagnostics_export,
         input_diagnostics,
+        // Built from the same capability value the diagnostics above used, so the
+        // two pages cannot name different reasons for the same missing grant.
+        deskpal: {
+            let save = super::deskpal_service::load(application.deskpal_save_path());
+            super::deskpal_service::project(&save, input_diagnostics.input_capability)
+        },
         active_model: runtime
             .active_model
             .and_then(|model| {

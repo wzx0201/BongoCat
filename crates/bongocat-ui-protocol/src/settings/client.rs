@@ -593,6 +593,23 @@ impl SettingsClient {
             .await
     }
 
+    /// Record the product-level Desk Pal answer.
+    pub async fn set_deskpal_consent(
+        &self,
+        action: SettingsDeskPalAction,
+    ) -> Result<SettingsSnapshot, SettingsError> {
+        self.request(|reply| SettingsCommand::SetDeskPalConsent { action, reply })
+            .await
+    }
+
+    /// Ask the platform for its input permission dialog.
+    pub async fn open_deskpal_input_permission_settings(
+        &self,
+    ) -> Result<SettingsSnapshot, SettingsError> {
+        self.request(|reply| SettingsCommand::OpenDeskPalInputPermissionSettings { reply })
+            .await
+    }
+
     pub async fn shutdown(&self) -> Result<SettingsSnapshot, SettingsError> {
         self.request(|reply| SettingsCommand::Shutdown { reply })
             .await
@@ -678,6 +695,25 @@ impl SettingsClient {
             language,
             reply,
         })
+    }
+
+    /// Record the product-level Desk Pal answer.
+    ///
+    /// A fresh snapshot comes back because the page shows the resulting decision
+    /// and the totals beside it; asking for both in one reply keeps the switch
+    /// and the sentence under it from disagreeing for a frame.
+    pub fn set_deskpal_consent_blocking(
+        &self,
+        action: SettingsDeskPalAction,
+    ) -> Result<SettingsSnapshot, SettingsError> {
+        self.request_blocking(|reply| SettingsCommand::SetDeskPalConsent { action, reply })
+    }
+
+    /// Ask the platform for its input permission dialog.
+    pub fn open_deskpal_input_permission_settings_blocking(
+        &self,
+    ) -> Result<SettingsSnapshot, SettingsError> {
+        self.request_blocking(|reply| SettingsCommand::OpenDeskPalInputPermissionSettings { reply })
     }
 
     pub fn set_status_icon_visible_blocking(

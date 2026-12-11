@@ -9,6 +9,7 @@
 mod build;
 mod client;
 mod command;
+mod deskpal;
 mod endpoint;
 mod error;
 mod input_diagnostics;
@@ -41,6 +42,9 @@ pub use bongocat_input::{ModifierKey, PressedModifiers};
 pub use build::{DIAGNOSTICS_EXPORT_FORMAT_VERSION, SettingsBuildEnvironment, SettingsBuildInfo};
 pub use client::SettingsClient;
 pub use command::{SettingsApplicationShortcut, SettingsCommand, SettingsReply};
+pub use deskpal::{
+    SettingsDeskPal, SettingsDeskPalAction, SettingsDeskPalConsent, SettingsDeskPalGate,
+};
 pub use endpoint::{SettingsServiceClosed, SettingsServiceEndpoint};
 pub use error::{SettingsError, SettingsErrorCode};
 pub use input_diagnostics::{

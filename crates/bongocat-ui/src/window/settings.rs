@@ -1153,4 +1153,74 @@ impl SettingsView {
                 .as_ref()
                 .is_some_and(|snapshot| snapshot.config_revision.is_some())
     }
+
+    /// Press one Desk Pal control.
+    ///
+    /// The reply carries a full snapshot, so the page redraws from the state the
+    /// service actually stored rather than from an optimistic guess. That is the
+    /// deliberate opposite of the appearance switches: a privacy answer shown as
+    /// applied before it was written is the one mismatch this page cannot have.
+    pub(super) fn set_deskpal_consent(
+        &mut self,
+        action: SettingsDeskPalAction,
+        cx: &mut Context<Self>,
+    ) {
+        if self.pending.is_some() || self.snapshot.is_none() {
+            return;
+        }
+        self.pending = Some(PendingOperation::DeskPalConsent);
+        cx.notify();
+        let client = self.client.clone();
+        cx.spawn(async move |this, cx| {
+            let result = client.set_deskpal_consent(action).await;
+            let _ = this.update(cx, |view, cx| {
+                view.pending = None;
+                view.accept_deskpal_reply(result, cx);
+            });
+        })
+        .detach();
+    }
+
+    /// Ask the platform for its input permission dialog.
+    pub(super) fn open_deskpal_input_permission_settings(&mut self, cx: &mut Context<Self>) {
+        if self.pending.is_some() || self.snapshot.is_none() {
+            return;
+        }
+        self.pending = Some(PendingOperation::DeskPalInputPermission);
+        cx.notify();
+        let client = self.client.clone();
+        cx.spawn(async move |this, cx| {
+            let result = client.open_deskpal_input_permission_settings().await;
+            let _ = this.update(cx, |view, cx| {
+                view.pending = None;
+                view.accept_deskpal_reply(result, cx);
+            });
+        })
+        .detach();
+    }
+
+    fn accept_deskpal_reply(
+        &mut self,
+        result: Result<SettingsSnapshot, SettingsError>,
+        cx: &mut Context<Self>,
+    ) {
+        match result {
+            Ok(snapshot)
+                if accepts_snapshot_revision(
+                    self.snapshot.as_ref().map(|current| current.revision),
+                    snapshot.revision,
+                ) =>
+            {
+                if self.snapshot.as_ref() != Some(&snapshot) {
+                    self.snapshot = Some(snapshot);
+                }
+                cx.notify();
+            }
+            Ok(_) => {}
+            Err(error) => {
+                self.pending_notification = Some(error);
+                cx.notify();
+            }
+        }
+    }
 }

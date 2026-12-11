@@ -81,6 +81,14 @@ pub struct SettingsSnapshot {
     pub startup_item: SettingsStartupItemStatus,
     pub diagnostics_export: Option<SettingsDiagnosticsExportStatus>,
     pub input_diagnostics: SettingsInputDiagnostics,
+    /// The Desk Pal page: both grants, the combined decision, and the totals.
+    ///
+    /// It carries the platform capability again rather than making the page
+    /// reach into `input_diagnostics`, because the decision and the capability it
+    /// was made from have to be read together — a page that paired a fresh
+    /// capability with a gate computed from an older one would explain the wrong
+    /// reason.
+    pub deskpal: SettingsDeskPal,
     pub active_model: Option<SettingsModelKey>,
     pub model_catalog: SettingsModelCatalog,
 }

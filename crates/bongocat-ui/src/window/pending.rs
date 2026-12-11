@@ -47,6 +47,10 @@ pub(crate) enum PendingOperation {
     ModelBehaviorName,
     ModelLocation,
     OpenLogsLocation,
+    /// One Desk Pal control was pressed.
+    DeskPalConsent,
+    /// The Desk Pal page asked the platform for its permission dialog.
+    DeskPalInputPermission,
     SetShortcuts,
     BeginShortcutCapture,
     CancelShortcutCapture,

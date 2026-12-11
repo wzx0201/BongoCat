@@ -23,6 +23,15 @@ impl Application {
         &self.config_store.layout().root
     }
 
+    /// The Desk Pal save file.
+    ///
+    /// Exposed as a path rather than as a loaded save so the settings service can
+    /// read it inside the snapshot it is already building, and so the page's
+    /// write lands on the same file the next read comes from.
+    pub fn deskpal_save_path(&self) -> &Path {
+        &self.config_store.layout().deskpal
+    }
+
     pub fn application_log_diagnostics(&self) -> ApplicationLogDiagnostics {
         self.application_log.diagnostics()
     }

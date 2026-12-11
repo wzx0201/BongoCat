@@ -50,6 +50,12 @@ pub use window_state::{
 
 pub const BUNDLE_ID: &str = "com.ayangweb.bongo-cat";
 pub const WINDOW_STATE_FILE_NAME: &str = "window-state.json";
+/// The Desk Pal save file.
+///
+/// Named without a dot inside the stem so it cannot be mistaken for a
+/// translation key by the workspace-wide catalog scan, which treats any
+/// dotted lowercase literal under a real catalog prefix as a key.
+pub const DESKPAL_SAVE_FILE_NAME: &str = "deskpal-save.json";
 pub const SCHEMA_VERSION: u32 = 1;
 pub const DEFAULT_CHECK_FOR_UPDATES_INTERVAL_HOURS: u16 = 24;
 pub const MAXIMUM_CHECK_FOR_UPDATES_INTERVAL_HOURS: u16 = 24 * 365;

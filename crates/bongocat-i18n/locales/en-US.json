@@ -31,6 +31,9 @@
     "plugins": {
       "title": "Plugin Center",
       "empty": "No plugins available."
+    },
+    "deskpal": {
+      "title": "Desk Pal"
     }
   },
   "system_menu": {
@@ -600,6 +603,35 @@
       "runtime_failed": "Plugin stopped unexpectedly: %{name}",
       "reported": "Plugin error: %{name} — %{reason}",
       "preview_failed": "Plugin preview failed: %{name}"
+    }
+  },
+  "deskpal": {
+    "consent": {
+      "title": "Let your desk pal turn typing into fish food",
+      "description": "It counts keystrokes, clicks and gamepad presses, and nothing else. No key names, no text, no window titles, and nothing leaves this machine.",
+      "totals": {
+        "title": "Collected so far"
+      },
+      "status": {
+        "allowed": "On",
+        "system_missing": "Waiting for system permission",
+        "awaiting": "Not decided yet",
+        "declined": "Off",
+        "revoked": "Turned off by you"
+      },
+      "body": {
+        "allowed": "Your desk pal is collecting fish food while you work. Turn this off at any time; what it already collected stays.",
+        "system_missing": "This system has not granted input access yet, so nothing can be counted. Grant it in the system settings, then come back.",
+        "awaiting": "Decide whether your desk pal may count your keystrokes and clicks. Nothing is counted until you say yes.",
+        "declined": "Your desk pal is not counting anything. You can turn it on whenever you like.",
+        "revoked": "You turned this off. Nothing is being counted, and what was already collected is still here."
+      },
+      "action": {
+        "accept": "Turn on",
+        "decline": "Not now",
+        "revoke": "Turn off",
+        "open_system_settings": "Open system settings"
+      }
     }
   }
 }

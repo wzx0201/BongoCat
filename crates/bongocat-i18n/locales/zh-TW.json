@@ -31,6 +31,9 @@
     "plugins": {
       "title": "外掛中心",
       "empty": "暫無可用外掛程式。"
+    },
+    "deskpal": {
+      "title": "工位夥伴"
     }
   },
   "system_menu": {
@@ -600,6 +603,35 @@
       "runtime_failed": "外掛執行異常：%{name}",
       "reported": "外掛錯誤：%{name}（%{reason}）",
       "preview_failed": "外掛預覽失敗：%{name}"
+    }
+  },
+  "deskpal": {
+    "consent": {
+      "title": "讓桌寵把你的敲鍵盤變成魚乾",
+      "description": "只統計按鍵次數、點擊次數和手把按鍵次數，僅此而已。不記錄按了哪個鍵、不打字內容、不讀視窗標題，資料不離開這台電腦。",
+      "totals": {
+        "title": "已累積"
+      },
+      "status": {
+        "allowed": "已開啟",
+        "system_missing": "等待系統授權",
+        "awaiting": "還沒決定",
+        "declined": "已關閉",
+        "revoked": "你已關閉"
+      },
+      "body": {
+        "allowed": "你工作的時候，桌寵正在累積魚乾。隨時可以關掉；已經累積的會留著。",
+        "system_missing": "系統還沒授予輸入存取權限，所以什麼都統計不到。請到系統設定裡授權，然後回來。",
+        "awaiting": "決定一下：桌寵可以統計你的按鍵和點擊嗎？你同意之前，什麼都不會統計。",
+        "declined": "桌寵目前什麼都不統計。想開啟隨時都可以。",
+        "revoked": "你把它關掉了。現在什麼都不統計，之前累積的還在。"
+      },
+      "action": {
+        "accept": "開啟",
+        "decline": "以後再說",
+        "revoke": "關閉",
+        "open_system_settings": "開啟系統設定"
+      }
     }
   }
 }

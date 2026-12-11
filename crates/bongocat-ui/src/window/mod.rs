@@ -60,6 +60,7 @@ mod presentation;
 use presentation::*;
 mod about;
 mod behavior_name;
+mod deskpal_page;
 use behavior_name::BehaviorNameDraft;
 #[cfg(test)]
 use behavior_name::{BEHAVIOR_NAME_MAXIMUM_CHARS, sanitize_behavior_name_input};

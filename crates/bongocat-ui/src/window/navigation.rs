@@ -17,6 +17,12 @@ pub(super) enum SettingsNavigationPage {
     ModelBehavior,
     ModelWindow,
     InputInteraction,
+    /// The Desk Pal page.
+    ///
+    /// It follows Input & interaction because the decision it presents is about
+    /// input, and it sits before the two preference pages because a user who has
+    /// not answered it is looking for it rather than for shortcuts.
+    DeskPal,
     Shortcuts,
     Plugins,
     AppSystem,
@@ -76,19 +82,21 @@ impl SettingsNavigationPage {
             Self::ModelBehavior => 2,
             Self::ModelWindow => 3,
             Self::InputInteraction => 4,
-            Self::Shortcuts => 5,
-            Self::AppSystem => 7,
-            Self::Plugins => 6,
-            Self::About => 8,
+            Self::DeskPal => 5,
+            Self::Shortcuts => 6,
+            Self::Plugins => 7,
+            Self::AppSystem => 8,
+            Self::About => 9,
         }
     }
 
-    pub(super) const ALL: [Self; 9] = [
+    pub(super) const ALL: [Self; 10] = [
         Self::Appearance,
         Self::ModelLibrary,
         Self::ModelBehavior,
         Self::ModelWindow,
         Self::InputInteraction,
+        Self::DeskPal,
         Self::Shortcuts,
         Self::Plugins,
         Self::AppSystem,
@@ -102,6 +110,7 @@ impl SettingsNavigationPage {
             Self::ModelBehavior => "navigation.model_behavior.title",
             Self::ModelWindow => "navigation.model_window.title",
             Self::InputInteraction => "navigation.input_interaction.title",
+            Self::DeskPal => "navigation.deskpal.title",
             Self::Shortcuts => "navigation.shortcuts.title",
             Self::AppSystem => "navigation.app_system.title",
             Self::About => "navigation.about.title",
@@ -120,6 +129,7 @@ impl SettingsNavigationPage {
             Self::ModelBehavior => IconName::SlidersHorizontal,
             Self::ModelWindow => IconName::AppWindow,
             Self::InputInteraction => IconName::MousePointer2,
+            Self::DeskPal => IconName::Cat,
             Self::Shortcuts => IconName::Keyboard,
             Self::AppSystem => IconName::Cog,
             Self::Plugins => IconName::Package,
@@ -167,6 +177,14 @@ impl SettingsNavigationPage {
             ],
             Self::ModelWindow => &["Overlay"],
             Self::InputInteraction => &["Interaction", "Input", "交互", "输入"],
+            Self::DeskPal => &[
+                "Desk pal",
+                "DeskPal",
+                "Companion",
+                "桌宠",
+                "工位搭子",
+                "陪伴",
+            ],
             Self::Plugins => &["Extensions", "Add-ons", "扩展", "插件"],
             Self::Shortcuts => &[],
             Self::AppSystem => &[
@@ -231,6 +249,7 @@ mod tests {
                 SettingsNavigationPage::ModelBehavior,
                 SettingsNavigationPage::ModelWindow,
                 SettingsNavigationPage::InputInteraction,
+                SettingsNavigationPage::DeskPal,
                 SettingsNavigationPage::Shortcuts,
                 SettingsNavigationPage::Plugins,
                 SettingsNavigationPage::AppSystem,

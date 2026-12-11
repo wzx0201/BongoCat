@@ -31,6 +31,9 @@
     "plugins": {
       "title": "Centre de plugins",
       "empty": "Aucun plugin disponible."
+    },
+    "deskpal": {
+      "title": "Compagnon de bureau"
     }
   },
   "system_menu": {
@@ -600,6 +603,35 @@
       "runtime_failed": "Le plugin s’est arrêté de manière inattendue : %{name}",
       "reported": "Erreur du plugin : %{name} — %{reason}",
       "preview_failed": "Échec de l’aperçu du plugin : %{name}"
+    }
+  },
+  "deskpal": {
+    "consent": {
+      "title": "Laissez votre compagnon transformer vos frappes en nourriture",
+      "description": "Il compte les frappes, les clics et les boutons de manette, rien d'autre. Aucun nom de touche, aucun texte, aucun titre de fenêtre, et rien ne quitte cet ordinateur.",
+      "totals": {
+        "title": "Déjà récolté"
+      },
+      "status": {
+        "allowed": "Activé",
+        "system_missing": "En attente de l'autorisation système",
+        "awaiting": "Pas encore décidé",
+        "declined": "Désactivé",
+        "revoked": "Désactivé par vous"
+      },
+      "body": {
+        "allowed": "Votre compagnon récolte de la nourriture pendant que vous travaillez. Vous pouvez désactiver à tout moment ; ce qui est déjà récolté reste.",
+        "system_missing": "Ce système n'a pas encore accordé l'accès aux entrées, donc rien ne peut être compté. Accordez-le dans les réglages du système, puis revenez.",
+        "awaiting": "Décidez si votre compagnon peut compter vos frappes et vos clics. Rien n'est compté avant votre accord.",
+        "declined": "Votre compagnon ne compte rien. Vous pouvez l'activer quand vous voulez.",
+        "revoked": "Vous avez désactivé ceci. Rien n'est compté, et ce qui était déjà récolté est toujours là."
+      },
+      "action": {
+        "accept": "Activer",
+        "decline": "Plus tard",
+        "revoke": "Désactiver",
+        "open_system_settings": "Ouvrir les réglages système"
+      }
     }
   }
 }

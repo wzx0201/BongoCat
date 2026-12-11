@@ -201,6 +201,28 @@ pub enum SettingsCommand {
         settings: SettingsLogging,
         reply: SettingsReply<Result<SettingsSnapshot, SettingsError>>,
     },
+    /// Record the product-level Desk Pal answer.
+    ///
+    /// This carries no configuration revision. The answer is not part of the
+    /// configuration document: it is the user's standing instruction about their
+    /// own input, stored beside the save it gates, and bumping the config
+    /// revision for it would invalidate every other page's in-flight edits.
+    ///
+    /// The runtime is not asked either. It keeps counting; the answer decides
+    /// only whether those counts become resources, which the service applies
+    /// when it writes the save.
+    SetDeskPalConsent {
+        action: SettingsDeskPalAction,
+        reply: SettingsReply<Result<SettingsSnapshot, SettingsError>>,
+    },
+    /// Ask the platform for its input permission dialog.
+    ///
+    /// Separate from the answer on purpose: this changes nothing the product
+    /// stores. It exists so the page's only available control, while the platform
+    /// grant is missing, does the one thing that can actually fix that state.
+    OpenDeskPalInputPermissionSettings {
+        reply: SettingsReply<Result<SettingsSnapshot, SettingsError>>,
+    },
     SetShortcuts {
         expected_config_revision: u64,
         shortcuts: SettingsShortcuts,

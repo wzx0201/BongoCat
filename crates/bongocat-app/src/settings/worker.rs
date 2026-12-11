@@ -10,6 +10,7 @@
 use super::*;
 
 use super::capabilities::*;
+use super::deskpal_service;
 use super::error_mapping::*;
 use super::model_projection::*;
 use super::projection::*;
@@ -848,6 +849,53 @@ pub(super) fn run_service(
                 let result = log_location
                     .open()
                     .map(|()| snapshot(&application, &mut clock, false, startup_item.state()));
+                let _ = reply.respond(result);
+            }
+            SettingsCommand::SetDeskPalConsent { action, reply } => {
+                let path = application.deskpal_save_path().to_path_buf();
+                let current = deskpal_service::load(&path);
+                let next = bongocat_deskpal::DeskPalSave {
+                    consent: deskpal_service::consent_after_action(current.consent, action),
+                    ..current
+                };
+                // The answer is written before the snapshot is built so the reply
+                // carries the state the file now holds. A failure is reported as a
+                // save failure and the answer is *not* applied in memory: showing a
+                // switch as on while nothing was stored is the one outcome this
+                // page must never produce.
+                let result = if next.consent == current.consent {
+                    Ok(())
+                } else {
+                    deskpal_service::store(&path, &next)
+                        .map_err(|_| SettingsError::new(SettingsErrorCode::ConfigPersistFailed))
+                }
+                .map(|()| {
+                    clock.mark_changed();
+                    snapshot(&application, &mut clock, false, startup_item.state())
+                });
+                if let Err(error) = &result {
+                    application.record_log_once(
+                        ApplicationLogEvent::new(ApplicationLogCode::SettingsCommandFailed)
+                            .with_context(ApplicationLogContext::Operation("deskpal_consent"))
+                            .with_context(ApplicationLogContext::Reason(error.code().as_str())),
+                    );
+                }
+                let _ = reply.respond(result);
+            }
+            SettingsCommand::OpenDeskPalInputPermissionSettings { reply } => {
+                // The platform owns this dialog and only the platform can show it.
+                // Nothing is persisted, so the reply is a plain re-read: the page
+                // shows whatever the system now reports, which may still be
+                // unavailable if the user dismissed it.
+                let result = deskpal_service::open_input_permission_settings()
+                    .map(|()| snapshot(&application, &mut clock, false, startup_item.state()));
+                if let Err(error) = &result {
+                    application.record_log_once(
+                        ApplicationLogEvent::new(ApplicationLogCode::SettingsCommandFailed)
+                            .with_context(ApplicationLogContext::Operation("deskpal_permission"))
+                            .with_context(ApplicationLogContext::Reason(error.code().as_str())),
+                    );
+                }
                 let _ = reply.respond(result);
             }
             SettingsCommand::Shutdown { reply } => {

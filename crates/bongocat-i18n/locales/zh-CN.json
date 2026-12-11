@@ -31,6 +31,9 @@
     "plugins": {
       "title": "插件中心",
       "empty": "暂无可用插件。"
+    },
+    "deskpal": {
+      "title": "工位搭子"
     }
   },
   "system_menu": {
@@ -600,6 +603,35 @@
       "runtime_failed": "插件运行异常：%{name}",
       "reported": "插件错误：%{name}（%{reason}）",
       "preview_failed": "插件预览失败：%{name}"
+    }
+  },
+  "deskpal": {
+    "consent": {
+      "title": "让桌宠把你的敲键盘变成鱼干",
+      "description": "只统计按键次数、点击次数和手柄按键次数，仅此而已。不记录按了哪个键、不打字内容、不读窗口标题，数据不离开这台电脑。",
+      "totals": {
+        "title": "已积累"
+      },
+      "status": {
+        "allowed": "已开启",
+        "system_missing": "等待系统授权",
+        "awaiting": "还没决定",
+        "declined": "已关闭",
+        "revoked": "你已关闭"
+      },
+      "body": {
+        "allowed": "你工作的时候，桌宠正在攒鱼干。随时可以关掉；已经攒下的会留着。",
+        "system_missing": "系统还没授予输入访问权限，所以什么都统计不到。请到系统设置里授权，然后回来。",
+        "awaiting": "决定一下：桌宠可以统计你的按键和点击吗？你同意之前，什么都不会统计。",
+        "declined": "桌宠目前什么都不统计。想开启随时都可以。",
+        "revoked": "你把它关掉了。现在什么都不统计，之前攒下的还在。"
+      },
+      "action": {
+        "accept": "开启",
+        "decline": "以后再说",
+        "revoke": "关闭",
+        "open_system_settings": "打开系统设置"
+      }
     }
   }
 }

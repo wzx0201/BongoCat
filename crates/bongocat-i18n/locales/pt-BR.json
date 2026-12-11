@@ -31,6 +31,9 @@
     "plugins": {
       "title": "Central de plugins",
       "empty": "Nenhum plugin disponível."
+    },
+    "deskpal": {
+      "title": "Companheiro de mesa"
     }
   },
   "system_menu": {
@@ -600,6 +603,35 @@
       "runtime_failed": "O plugin parou inesperadamente: %{name}",
       "reported": "Erro do plugin: %{name} — %{reason}",
       "preview_failed": "Falha na prévia do plugin: %{name}"
+    }
+  },
+  "deskpal": {
+    "consent": {
+      "title": "Deixe seu companheiro transformar digitação em comida",
+      "description": "Ele conta teclas, cliques e botões do controle, e nada mais. Sem nomes de teclas, sem texto, sem títulos de janela, e nada sai deste computador.",
+      "totals": {
+        "title": "Já coletado"
+      },
+      "status": {
+        "allowed": "Ativado",
+        "system_missing": "Aguardando permissão do sistema",
+        "awaiting": "Ainda não decidido",
+        "declined": "Desativado",
+        "revoked": "Desativado por você"
+      },
+      "body": {
+        "allowed": "Seu companheiro está coletando comida enquanto você trabalha. Desative quando quiser; o que já foi coletado fica.",
+        "system_missing": "Este sistema ainda não concedeu acesso à entrada, então nada pode ser contado. Conceda nas configurações do sistema e volte.",
+        "awaiting": "Decida se seu companheiro pode contar suas teclas e cliques. Nada é contado até você permitir.",
+        "declined": "Seu companheiro não está contando nada. Você pode ativar quando quiser.",
+        "revoked": "Você desativou isto. Nada está sendo contado, e o que já foi coletado continua aqui."
+      },
+      "action": {
+        "accept": "Ativar",
+        "decline": "Agora não",
+        "revoke": "Desativar",
+        "open_system_settings": "Abrir configurações do sistema"
+      }
     }
   }
 }

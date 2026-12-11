@@ -71,6 +71,7 @@ use std::{
 };
 
 mod capabilities;
+mod deskpal_service;
 mod error_mapping;
 mod model_projection;
 mod projection;
