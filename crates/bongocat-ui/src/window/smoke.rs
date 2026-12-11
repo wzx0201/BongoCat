@@ -56,6 +56,9 @@ impl SettingsView {
         if let Err(error) = self.show_about_page_for_smoke(cx) {
             failures.push(error);
         }
+        if let Err(error) = self.show_deskpal_page_for_smoke(cx) {
+            failures.push(error);
+        }
         if failures.is_empty() {
             Ok(())
         } else {
@@ -414,6 +417,22 @@ impl SettingsView {
             .any(|key| bongocat_i18n::text(locale, key).is_empty())
         {
             return Err("about page has incomplete localized content".to_owned());
+        }
+        Ok(())
+    }
+
+    /// Report whether the Desk Pal page would paint usable copy.
+    ///
+    /// The page's strings are the whole of its privacy claim, so a missing
+    /// translation here is not cosmetic: it would leave a consent control whose
+    /// explanation renders as a raw key. The row count is the same list the page
+    /// draws from, so this covers exactly what a user can read.
+    pub fn show_deskpal_page_for_smoke(&mut self, _cx: &mut Context<Self>) -> Result<(), String> {
+        let locale = self.display_language().catalog_locale();
+        for key in super::deskpal_page::DESKPAL_LOCALIZED_KEYS {
+            if bongocat_i18n::text(locale, key).is_empty() {
+                return Err("desk pal page has incomplete localized content".to_owned());
+            }
         }
         Ok(())
     }
